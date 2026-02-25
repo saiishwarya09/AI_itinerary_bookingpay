@@ -7,3 +7,11 @@ groq
 pydantic
 groq
 stripe
+textblob
+weasyprint
+reportlab
+python-bidi
+arabic-reshaper
+jinja2
+python-multipart
+sendgrid

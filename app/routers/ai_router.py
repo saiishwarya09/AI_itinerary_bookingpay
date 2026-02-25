@@ -22,7 +22,7 @@ def parse_ai(request: AIRequest, db: Session = Depends(get_db)):
     db.add(db_record)
     db.commit()
 
-    # Auto-create planner session if booking
+    
     if result["intent"] == "Booking":
         session = PlannerSession(
             user_id=request.user_id,

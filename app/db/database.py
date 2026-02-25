@@ -1,14 +1,13 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.ext.declarative import declarative_base
-from app.core.config import DATABASE_URL  # your DB URL from config
+from app.core.config import DATABASE_URL 
+from app.db.auth_models import Base, User, VendorProfile, ReviewFeedback 
 
 engine = create_engine(DATABASE_URL)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
-
 Base = declarative_base()
-
 
 def get_db():
     db = SessionLocal()

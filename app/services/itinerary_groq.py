@@ -30,7 +30,6 @@ def rank_cruises_groq(user_input: dict, cruises: List[CruiseInfo]) -> ItineraryR
     if isinstance(serializable_input.get("travel_date"), datetime.date):
         serializable_input["travel_date"] = serializable_input["travel_date"].isoformat()
 
-    # Convert CruiseInfo objects to JSON-serializable dictionaries
     cruise_data = []
     for c in cruises:
         sailings_list = []
@@ -97,7 +96,7 @@ Do not include explanations outside JSON.
 
         ai_text = response.output_text.strip()
 
-        # Extract JSON safely
+        
         start = ai_text.find("{")
         end = ai_text.rfind("}") + 1
         ai_text = ai_text[start:end]
